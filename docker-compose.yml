@@ -1,0 +1,23 @@
+# Apenas o PostgreSQL (a aplicacao Java roda fora do Docker, via ./build.sh run)
+services:
+  db:
+    image: postgres:16
+    container_name: asset-loan-system-db
+    environment:
+      POSTGRES_DB: asset_loan
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - asset_loan_data:/var/lib/postgresql/data
+      # schema.sql e seed.sql sao aplicados automaticamente na PRIMEIRA criacao do volume
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d asset_loan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  asset_loan_data:

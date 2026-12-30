@@ -1,0 +1,2 @@
+# O driver JDBC do PostgreSQL vai nesta pasta (baixado por ./build.sh download-driver).
+# O .jar nao e versionado (ver .gitignore).
